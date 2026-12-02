@@ -1,0 +1,61 @@
+# Supabase settings for local development (`supabase start`).
+# On the hosted Supabase dashboard, set the same things by hand – see docs/SETUP.md.
+project_id = "storytune"
+
+[api]
+port = 54321
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+port = 54323
+
+[storage]
+file_size_limit = "50MiB"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+enable_signup = true
+minimum_password_length = 8
+
+[auth.email]
+enable_confirmations = true
+
+[auth.email.template.confirmation]
+subject = "Confirm your StoryTune account"
+content_path = "./supabase/templates/confirm.html"
+
+[auth.email.template.recovery]
+subject = "Reset your StoryTune password"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.external.google]
+enabled = false
+client_id = "env(GOOGLE_CLIENT_ID)"
+secret = "env(GOOGLE_CLIENT_SECRET)"
+redirect_uri = ""
+
+# These functions check the user themselves (or are webhooks / public pages).
+[functions.create-payment]
+verify_jwt = false
+[functions.verify-razorpay]
+verify_jwt = false
+[functions.razorpay-webhook]
+verify_jwt = false
+[functions.stripe-webhook]
+verify_jwt = false
+[functions.generate-lyrics]
+verify_jwt = false
+[functions.order-action]
+verify_jwt = false
+[functions.admin-action]
+verify_jwt = false
+[functions.share]
+verify_jwt = false
+[functions.transcribe-voice]
+verify_jwt = false
+[functions.cleanup]
+verify_jwt = false

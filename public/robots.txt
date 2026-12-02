@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /s/
+Disallow: /admin
+Disallow: /account
+Disallow: /order/
+Disallow: /song/
+Disallow: /create/
