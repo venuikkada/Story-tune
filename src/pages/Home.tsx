@@ -7,6 +7,8 @@ import { currencyForCountry, formatMoney, PACKAGES, PRICES } from "../lib/pricin
 import { OCCASIONS } from "../lib/story";
 import { isConfigured, supabase } from "../lib/supabase";
 import { BUSINESS } from "../lib/business";
+import { SAMPLE_SHARE_PATH } from "../components/DemoBanner";
+import { DEMO } from "../lib/supabase";
 
 interface PublicReview {
   id: string;
@@ -88,6 +90,11 @@ export function Home() {
             <div className="small" style={{ color: "var(--cream-3)", marginTop: 10 }}>
               {t("Every line comes from the story you tell us.")}
             </div>
+            {DEMO && (
+              <Link to={SAMPLE_SHARE_PATH} className="btn btn-light btn-sm" style={{ marginTop: 12 }}>
+                ▶ {t("Hear a sample song page")}
+              </Link>
+            )}
           </div>
         </div>
       </section>

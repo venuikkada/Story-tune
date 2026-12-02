@@ -7,7 +7,7 @@ import { allCountries } from "../../lib/countries";
 import { useT } from "../../lib/i18n";
 import { currencyForCountry, formatMoney, PACKAGES, percentOf, priceFor, PRICES, REFERRAL_PERCENT, type PackageId } from "../../lib/pricing";
 import { missingBasics, type Story } from "../../lib/story";
-import { supabase } from "../../lib/supabase";
+import { DEMO, supabase } from "../../lib/supabase";
 import { BUSINESS } from "../../lib/business";
 
 export interface OrderFields {
@@ -253,6 +253,7 @@ export function StepPayment({
         <span>{t("I have permission to share this person's story and photos.")}</span>
       </label>
 
+      {DEMO && <div className="alert alert-info small">Demo: tapping Pay does not charge anything. In the live app this opens Razorpay (India) or Stripe.</div>}
       <ErrorBox error={error} />
       <button type="button" className="btn btn-gold btn-block" onClick={pay} disabled={busy || !fields.consent}>
         {busy ? <Spinner small /> : total > 0 ? t("Pay {amount} securely", { amount: formatMoney(total, currency) }) : t("Place my order")}

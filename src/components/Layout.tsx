@@ -4,6 +4,7 @@ import { useAuth } from "../lib/auth";
 import { APP_LANGUAGES, useI18n } from "../lib/i18n";
 import { isConfigured } from "../lib/supabase";
 import { LogoMark } from "./ui";
+import { DemoBanner } from "./DemoBanner";
 
 export function Header() {
   const { user, isAdmin } = useAuth();
@@ -68,6 +69,7 @@ export function Layout() {
     <div className="app">
       <ScrollToTop />
       <Header />
+      <DemoBanner />
       {!isConfigured && (
         <div className="alert alert-warn" style={{ borderRadius: 0, margin: 0, textAlign: "center" }}>
           Setup needed: add your Supabase keys to the <b>.env</b> file (see docs/SETUP.md).

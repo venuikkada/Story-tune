@@ -1,4 +1,5 @@
 // Photos, videos and voice notes: compress on the phone, then upload to private storage.
+import { resolveUrl } from "./demo/urls";
 import { STORY_BUCKET, supabase } from "./supabase";
 
 export type MediaKind = "photo" | "video" | "voice";
@@ -238,7 +239,7 @@ export async function withSignedUrls(items: MediaItem[], seconds = 60 * 60 * 4):
   const { data } = await supabase.storage.from(STORY_BUCKET).createSignedUrls(paths, seconds);
   const map = new Map<string, string>();
   (data ?? []).forEach((d) => {
-    if (d.path && d.signedUrl) map.set(d.path, d.signedUrl);
+    if (d.path && d.signedUrl) map.set(d.path, resolveUrl(d.signedUrl)!);
   });
   return items.map((m) => ({
     ...m,

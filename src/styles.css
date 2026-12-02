@@ -1336,6 +1336,37 @@ table.table {
   }
 }
 
+/* ---------- Demo banner ---------- */
+
+.demo-banner {
+  background: var(--gold-light);
+  color: var(--maroon-deep);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.demo-actions {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+.demo-banner a,
+.demo-banner button {
+  color: var(--maroon);
+  font-weight: 700;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
 /* ---------- Lyrics card (printable) ---------- */
 
 .lyrics-card {
@@ -1375,6 +1406,7 @@ table.table {
 }
 
 @media print {
+  .demo-banner,
   .header,
   .footer,
   .no-print,

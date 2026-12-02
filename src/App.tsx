@@ -33,7 +33,7 @@ function RequireUser({ children }: { children: ReactNode }) {
 
 function RequireAdmin({ children }: { children: ReactNode }) {
   const { user, isAdmin, loading, profile } = useAuth();
-  if (loading || (user && !profile)) return <Spinner />;
+  if (loading || (user && profile?.id !== user.id)) return <Spinner />;
   if (!user) return <Navigate to="/login?next=/admin" replace />;
   if (!isAdmin) return <Navigate to="/" replace />;
   return <>{children}</>;

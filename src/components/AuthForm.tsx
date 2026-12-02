@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { friendlyError } from "../lib/api";
 import { useT } from "../lib/i18n";
-import { GOOGLE_LOGIN, supabase } from "../lib/supabase";
+import { DEMO, GOOGLE_LOGIN, supabase } from "../lib/supabase";
 import { ErrorBox, Spinner } from "./ui";
 
 /** Sign up / sign in form. `redirectPath` is where email links and Google bring the user back to. */
@@ -88,6 +88,7 @@ export function AuthForm({
 
   return (
     <form onSubmit={submit} noValidate>
+      {DEMO && <div className="alert alert-info small">Demo: any email and password (8+ characters) works. No email is sent.</div>}
       {GOOGLE_LOGIN && (
         <>
           <button type="button" className="btn btn-outline btn-block" onClick={google}>

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { ErrorBox, Modal, Spinner, StatusBadge, copyText } from "../../components/ui";
 import { callFunction, friendlyError } from "../../lib/api";
 import { formatDate, STATUS_LABEL } from "../../lib/format";
+import { resolveUrl } from "../../lib/demo/urls";
 import { withSignedUrls, type MediaItem } from "../../lib/media";
 import { labelFor, MEMORY_FIELDS, normaliseStory, OCCASIONS, type Story } from "../../lib/story";
 import { SONG_BUCKET, supabase } from "../../lib/supabase";
@@ -125,7 +126,7 @@ export default function AdminOrder() {
     for (const [i, p] of paths.entries()) {
       if (!p) continue;
       const { data: s } = await supabase.storage.from(SONG_BUCKET).createSignedUrl(p, 60 * 60 * 4);
-      if (s) urls[i === 0 ? "audio" : "video"] = s.signedUrl;
+      if (s) urls[i === 0 ? "audio" : "video"] = resolveUrl(s.signedUrl);
     }
     setSongUrls(urls);
   }, [id]);
